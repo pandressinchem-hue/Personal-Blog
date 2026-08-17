@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pablo Andrés Sinche Morales — Environmental Research</title>
+<meta name="description" content="Portfolio de investigación de Pablo Andrés Sinche Morales — ingeniería ambiental, análisis de datos ambientales, teledetección y publicaciones académicas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16302B;
+    --ink-soft:#3C534E;
+    --paper:#EDEAE0;
+    --paper-raised:#F6F4EC;
+    --river:#3E7C90;
+    --moss:#5C7A5E;
+    --clay:#A9673B;
+    --line: rgba(22,48,43,0.16);
+    --line-strong: rgba(22,48,43,0.32);
+    --max: 920px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--river);}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--river); outline-offset:3px;}
+
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 28px;}
+
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--moss);
+  }
+
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    letter-spacing:-0.01em;
+    color:var(--ink);
+    margin:0;
+  }
+
+  /* ---------- contour line motifs ---------- */
+  .contour-divider{
+    width:100%; height:34px; display:block; margin:0 auto;
+  }
+  .contour-divider path{
+    fill:none; stroke:var(--line); stroke-width:1.2;
+  }
+
+  /* ---------- hero ---------- */
+  header.hero{
+    position:relative;
+    padding:76px 0 54px;
+    overflow:hidden;
+    border-bottom:1px solid var(--line-strong);
+  }
+  .topo-bg{
+    position:absolute; inset:0; z-index:0;
+    opacity:.55;
+    pointer-events:none;
+  }
+  .hero .wrap{position:relative; z-index:1;}
+
+  .coord-tag{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; letter-spacing:.05em;
+    color:var(--ink-soft);
+    background:var(--paper-raised);
+    border:1px solid var(--line-strong);
+    padding:5px 10px 5px 8px;
+    border-radius:2px;
+  }
+  .coord-tag .dot{width:6px; height:6px; border-radius:50%; background:var(--clay);}
+
+  h1.name{
+    font-size:clamp(2.4rem, 6vw, 3.6rem);
+    line-height:1.03;
+    margin-top:20px;
+  }
+  .role-line{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:14.5px;
+    color:var(--ink-soft);
+    margin-top:14px;
+    letter-spacing:.02em;
+  }
+  .role-line .sep{color:var(--line-strong); margin:0 8px;}
+
+  .hero-summary{
+    max-width:620px;
+    margin-top:26px;
+    font-size:17px;
+    color:var(--ink-soft);
+  }
+
+  .hero-actions{
+    margin-top:32px;
+    display:flex; flex-wrap:wrap; gap:14px;
+  }
+  .btn{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    letter-spacing:.03em;
+    text-decoration:none;
+    padding:11px 18px;
+    border-radius:2px;
+    display:inline-block;
+    border:1px solid var(--ink);
+    color:var(--ink);
+    transition:background .15s ease, color .15s ease;
+  }
+  .btn.primary{background:var(--ink); color:var(--paper-raised);}
+  .btn.primary:hover{background:var(--ink-soft);}
+  .btn:not(.primary):hover{background:var(--ink); color:var(--paper-raised);}
+
+  /* ---------- sections ---------- */
+  section{padding:52px 0;}
+  section + section{border-top:0;}
+
+  .section-head{
+    display:flex; align-items:baseline; justify-content:space-between;
+    gap:16px; margin-bottom:30px; flex-wrap:wrap;
+  }
+  .section-head h2{font-size:1.7rem;}
+
+  /* about */
+  .about-grid{
+    display:grid; grid-template-columns: 1.3fr 1fr; gap:44px;
+  }
+  .about-grid p{color:var(--ink-soft); margin:0 0 14px;}
+  .fact-list{
+    list-style:none; margin:0; padding:0;
+    font-size:14.5px;
+  }
+  .fact-list li{
+    display:flex; justify-content:space-between; gap:12px;
+    padding:10px 0; border-top:1px solid var(--line);
+  }
+  .fact-list li:last-child{border-bottom:1px solid var(--line);}
+  .fact-list .k{font-family:'IBM Plex Mono', monospace; color:var(--moss); font-size:12.5px; letter-spacing:.04em; text-transform:uppercase; padding-top:2px;}
+  .fact-list .v{text-align:right; color:var(--ink);}
+
+  /* experience — river-profile timeline */
+  .river-line{
+    position:relative;
+    margin-left:6px;
+    padding-left:26px;
+    border-left:1.5px solid var(--line-strong);
+  }
+  .entry{position:relative; padding-bottom:38px;}
+  .entry:last-child{padding-bottom:0;}
+  .entry::before{
+    content:"";
+    position:absolute; left:-31.5px; top:5px;
+    width:9px; height:9px; border-radius:50%;
+    background:var(--paper);
+    border:2px solid var(--river);
+  }
+  .entry .dates{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; color:var(--moss); letter-spacing:.04em;
+  }
+  .entry h3{font-size:1.15rem; margin-top:6px; font-weight:500;}
+  .entry .org{color:var(--ink-soft); font-size:14.5px; margin-top:2px;}
+  .entry ul{margin:12px 0 0; padding-left:18px; color:var(--ink-soft); font-size:14.5px;}
+  .entry li{margin-bottom:6px;}
+
+  /* publications */
+  .pub{
+    padding:18px 0; border-top:1px solid var(--line);
+    display:grid; grid-template-columns: 90px 1fr; gap:18px;
+  }
+  .pub:last-child{border-bottom:1px solid var(--line);}
+  .pub .year{font-family:'IBM Plex Mono', monospace; font-size:13px; color:var(--clay); padding-top:2px;}
+  .pub .cite{font-size:14.5px; color:var(--ink-soft);}
+  .pub .cite strong{color:var(--ink); font-weight:500;}
+  .pub a{font-family:'IBM Plex Mono', monospace; font-size:12.5px;}
+
+  /* skills */
+  .skill-cols{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:28px;
+  }
+  .skill-col h3{
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px;
+    text-transform:uppercase; letter-spacing:.06em; font-weight:500;
+    color:var(--moss); margin-bottom:12px;
+  }
+  .skill-col ul{list-style:none; margin:0; padding:0; font-size:14.5px; color:var(--ink-soft);}
+  .skill-col li{padding:6px 0; border-top:1px solid var(--line);}
+
+  /* footer / contact */
+  footer{
+    padding:52px 0 70px;
+    border-top:1px solid var(--line-strong);
+  }
+  .contact-row{
+    display:flex; flex-wrap:wrap; gap:28px; align-items:baseline;
+    justify-content:space-between;
+  }
+  .contact-links{display:flex; gap:22px; flex-wrap:wrap;}
+  .contact-links a{
+    font-family:'IBM Plex Mono', monospace; font-size:13px;
+    text-decoration:none; color:var(--ink);
+    border-bottom:1px solid var(--line-strong);
+    padding-bottom:2px;
+  }
+  .contact-links a:hover{color:var(--river); border-color:var(--river);}
+  .footnote{margin-top:26px; font-size:12.5px; color:var(--ink-soft); font-family:'IBM Plex Mono', monospace;}
+
+  @media (max-width:760px){
+    .about-grid{grid-template-columns:1fr;}
+    .skill-cols{grid-template-columns:1fr; gap:20px;}
+    .pub{grid-template-columns:60px 1fr;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="topo-bg" viewBox="0 0 1000 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="none" stroke="#16302B" stroke-width="1">
+      <path opacity="0.10" d="M-20 60 C 150 20, 300 100, 480 55 S 780 10, 1020 70"/>
+      <path opacity="0.14" d="M-20 110 C 160 70, 320 150, 500 105 S 800 60, 1020 120"/>
+      <path opacity="0.18" d="M-20 160 C 170 120, 340 200, 520 150 S 820 110, 1020 170"/>
+      <path opacity="0.22" d="M-20 210 C 180 175, 350 250, 540 195 S 840 160, 1020 220"/>
+      <path opacity="0.16" d="M-20 260 C 190 230, 360 300, 560 245 S 860 215, 1020 270"/>
+      <path opacity="0.12" d="M-20 310 C 200 285, 370 350, 580 300 S 880 275, 1020 320"/>
+      <path opacity="0.08" d="M-20 360 C 210 340, 380 400, 600 355 S 900 335, 1020 370"/>
+    </g>
+  </svg>
+  <div class="wrap">
+    <span class="coord-tag"><span class="dot"></span>CUENCA, ECUADOR — 2°53'S 78°59'W</span>
+    <h1 class="name">Pablo Andrés<br>Sinche Morales</h1>
+    <div class="role-line">ENVIRONMENTAL ENGINEERING <span class="sep">/</span> RESEARCH &amp; DATA ANALYSIS <span class="sep">/</span> CLIMATE &amp; WATER SYSTEMS</div>
+    <p class="hero-summary">
+      Final-year Environmental Engineering student at the University of Cuenca, working at the intersection
+      of water systems research, geospatial analysis, and evidence synthesis. Co-author of an indexed
+      scientific article and three technology-watch publications; background spans water-quality data
+      processing, remote sensing, and technical writing for research and academic audiences.
+    </p>
+    <div class="hero-actions">
+      <a class="btn primary" href="mailto:pandres.sinchem@ucuenca.edu.ec">Contact</a>
+      <a class="btn" href="https://doi.org/10.3390/earth6040131" target="_blank" rel="noopener">Read published research</a>
+    </div>
+  </div>
+</header>
+
+<svg class="contour-divider" viewBox="0 0 920 34" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 17 C 120 5, 240 29, 360 17 S 600 5, 920 17"/>
+</svg>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Profile</h2>
+      <span class="eyebrow">01 — Overview</span>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p>
+          My work sits between environmental engineering and applied research: reviewing evidence,
+          processing environmental data, and communicating technical findings clearly. At CEDIA, I
+          supported literature reviews and editorial processes for a technology-watch publication series;
+          at the University of Cuenca's Department of Water Resources, I automated the processing of
+          water-quality data from monitoring stations using Python.
+        </p>
+        <p>
+          I'm currently completing my thesis on the chemical softening and potential recirculation of
+          reverse osmosis concentrate for a bottling plant in Paute, Azuay — work that combines water
+          treatment engineering, circular-economy principles, and quantitative mass-balance methodology.
+          Alongside this, I've worked as a contracted analyst on a remote-sensing land-cover classification
+          project for the Gualleturo páramo, an Andean high-altitude ecosystem.
+        </p>
+        <p>
+          I'm drawn to research that connects environmental systems with human wellbeing — which is what
+          draws me to interdisciplinary work at the intersection of climate resilience and health.
+        </p>
+      </div>
+      <ul class="fact-list">
+        <li><span class="k">Institution</span><span class="v">University of Cuenca, Ecuador</span></li>
+        <li><span class="k">Program</span><span class="v">Environmental Engineering, final year</span></li>
+        <li><span class="k">Exchange</span><span class="v">Fund. Juan de Castellanos, Colombia</span></li>
+        <li><span class="k">Languages</span><span class="v">Spanish (native), English (B1)</span></li>
+        <li><span class="k">Tools</span><span class="v">Python, R, GIS, Google Earth Engine</span></li>
+        <li><span class="k">Location</span><span class="v">Cuenca, Ecuador — remote-ready</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<svg class="contour-divider" viewBox="0 0 920 34" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 17 C 120 29, 240 5, 360 17 S 600 29, 920 17"/>
+</svg>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Research &amp; experience</h2>
+      <span class="eyebrow">02 — Field log</span>
+    </div>
+    <div class="river-line">
+
+      <div class="entry">
+        <div class="dates">FEB 2026 — MAR 2026</div>
+        <h3>Technical and Environmental Intern</h3>
+        <div class="org">Project Implementation Unit (UEP), Municipal Government of Cuenca</div>
+        <ul>
+          <li>Collected, reviewed, and organized technical information for public infrastructure projects</li>
+          <li>Conducted field inspections to verify environmental requirements and prepared technical reports</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="dates">SEP 2024 — DEC 2025</div>
+        <h3>Technology Watch &amp; Competitive Intelligence Intern</h3>
+        <div class="org">CEDIA — Corporación Ecuatoriana para el Desarrollo de la Investigación y la Academia</div>
+        <ul>
+          <li>Conducted scientific and technical literature reviews — papers, technical reports, patents — to support evidence-based publications</li>
+          <li>Drafted introductions, thematic analyses, and conclusions for CEDIA's CONECT publication series</li>
+          <li>Contributed as technical co-author to CONECT issues 17, 18, and 19</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="dates">JUN 2024 — SEP 2024</div>
+        <h3>Water Data Analysis Assistant</h3>
+        <div class="org">Department of Water Resources, University of Cuenca</div>
+        <ul>
+          <li>Automated processing of water-quality data from spectrophotometers at monitoring stations using structured Python scripts</li>
+          <li>Managed and optimized digital databases to improve analysis of environmental variables</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="dates">MAR 2024 — AUG 2025</div>
+        <h3>GIS &amp; Cartography Teaching Assistant</h3>
+        <div class="org">University of Cuenca</div>
+        <ul>
+          <li>Supported students using Geographic Information Systems across three academic terms</li>
+          <li>Designed the course practical-work manual and evaluated student deliverables</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="dates">2024 — 2026</div>
+        <h3>Remote Sensing Analyst — Gualleturo Páramo Land Cover</h3>
+        <div class="org">Independent contracted analysis</div>
+        <ul>
+          <li>Classified Landsat 7/8 imagery across six land-cover classes using Random Forest, implemented in R</li>
+          <li>Built confusion matrices, accuracy metrics, and land-cover change transition tables across multiple zones and time periods (2004–2025)</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="dates">IN PROGRESS</div>
+        <h3>Thesis — Chemical Softening of RO Concentrate</h3>
+        <div class="org">Corporación Azende, Paute, Azuay</div>
+        <ul>
+          <li>Investigating chemical softening and potential recirculation of reverse osmosis concentrate at a bottling plant</li>
+          <li>Applying mass-balance methodology and circular-economy principles; processing operational data in Python and Excel</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<svg class="contour-divider" viewBox="0 0 920 34" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 17 C 120 5, 240 29, 360 17 S 600 5, 920 17"/>
+</svg>
+
+<section id="publications">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Publications</h2>
+      <span class="eyebrow">03 — Evidence</span>
+    </div>
+
+    <div class="pub">
+      <div class="year">2025</div>
+      <div class="cite">
+        <strong>García-Avila, F., Sinche-Morales, A., Sagal-Bustamante, F., Criollo-Illescas, F., &amp; Valdiviezo-Gonzales, L.</strong>
+        Exploring the Potential of Mathematical Self-Purification Models Used for Evaluating Water Quality in Rivers.
+        <em>Earth</em>, 6, 131. <a href="https://doi.org/10.3390/earth6040131" target="_blank" rel="noopener">doi.org/10.3390/earth6040131</a>
+      </div>
+    </div>
+    <div class="pub">
+      <div class="year">2025</div>
+      <div class="cite">
+        <strong>Valarezo-Álvarez, G., Sinche, A., Álvarez, F., Soto, G., &amp; Patiño, G.</strong>
+        Movilidad Sostenible: Innovando en Transporte y Urbanismo. <em>Revista Connect by CEDIA</em>, 17.
+        <br><a href="https://connect.cedia.edu.ec/docs/CONNECT%20N17.pdf" target="_blank" rel="noopener">connect.cedia.edu.ec — N17 PDF</a>
+      </div>
+    </div>
+    <div class="pub">
+      <div class="year">2025</div>
+      <div class="cite">
+        <strong>Valarezo-Álvarez, G., Sinche, A., Aveiga, E., &amp; Álvarez, F.</strong>
+        Agricultura de Precisión: Productividad y Sostenibilidad. <em>Revista Connect by CEDIA</em>, 18.
+        <br><a href="https://connect.cedia.edu.ec/docs/CONNECT%20N18.pdf" target="_blank" rel="noopener">connect.cedia.edu.ec — N18 PDF</a>
+      </div>
+    </div>
+    <div class="pub">
+      <div class="year">2025</div>
+      <div class="cite">
+        <strong>Valarezo-Álvarez, G., García, J., Sinche, A., Jara, P., &amp; Álvarez, F.</strong>
+        Energías Renovables. <em>Revista Connect by CEDIA</em>, 19.
+        <br><a href="https://connect.cedia.edu.ec/docs/CONNECT%20N19.pdf" target="_blank" rel="noopener">connect.cedia.edu.ec — N19 PDF</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<svg class="contour-divider" viewBox="0 0 920 34" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 17 C 120 29, 240 5, 360 17 S 600 29, 920 17"/>
+</svg>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Skills</h2>
+      <span class="eyebrow">04 — Toolkit</span>
+    </div>
+    <div class="skill-cols">
+      <div class="skill-col">
+        <h3>Research &amp; writing</h3>
+        <ul>
+          <li>Scientific literature review</li>
+          <li>Evidence synthesis &amp; fact-checking</li>
+          <li>Technical writing &amp; editorial support</li>
+          <li>Academic &amp; technology watch</li>
+        </ul>
+      </div>
+      <div class="skill-col">
+        <h3>Data &amp; programming</h3>
+        <ul>
+          <li>Python (pandas, seaborn)</li>
+          <li>R (ggplot2, openxlsx)</li>
+          <li>JavaScript</li>
+          <li>Environmental databases</li>
+        </ul>
+      </div>
+      <div class="skill-col">
+        <h3>GIS &amp; modeling</h3>
+        <ul>
+          <li>QGIS, ArcGIS</li>
+          <li>Google Earth Engine</li>
+          <li>HEC-HMS, HEC-RAS</li>
+          <li>ANSYS</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="contact-row">
+      <div>
+        <span class="eyebrow">Get in touch</span>
+        <h2 style="margin-top:8px; font-size:1.5rem;">Let's work together.</h2>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:pandres.sinchem@ucuenca.edu.ec">Email</a>
+        <a href="tel:+593963215425">+593 96 321 5425</a>
+        <a href="https://doi.org/10.3390/earth6040131" target="_blank" rel="noopener">Published research</a>
+      </div>
+    </div>
+    <div class="footnote">Cuenca, Ecuador — Environmental Engineering, University of Cuenca</div>
+  </div>
+</footer>
+
+</body>
+</html>
